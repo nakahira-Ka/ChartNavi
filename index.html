@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChartNavi</title>
+  <link rel="stylesheet" href="ress.css">
+  <link rel="stylesheet" href="index.css">
+  
+</head>
+<body>
+<header>
+<h1><a href="index.html">ChartNavi</a></h1>
+
+  <nav class="g-navi">
+    <ul>
+      <li><a href="">投資について</a></li>
+      <li><a href="">証券会社の紹介</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section>
+  <div class="mainwrap">
+    <section class="news">
+      <div class="weekly-news">
+        
+      </div>
+      <div class="daily-news">
+
+      </div>
+    </section>
+    <section class="KK">
+      <sectiom>
+        <div class="ticker-wrap">
+        <!--  企業価格 -->
+          <nav id="ticker-tape">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+            </div>
+          </nav>
+          <!-- 為替 -->
+          <nav id="ticker-tape">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+            </div>
+          </nav>
+        </div>
+      </sectiom>
+      <section>
+        <div class="stock-wrap">
+          <h2>株を選んでください</h2>
+            
+      
+          <select id="stock1">
+            <option value="">-- 1つ目を選択 --</option></select>
+          
+          <select id="stock2"></select>
+          
+          <div class="chart-container" id="charts"></div>
+        </div>
+      </section>
+    </section>
+  </div>
+</section>
+</main>
+
+<footer>
+
+</footer>
+<script src="index.js"></script>
+</body>
+</html>
