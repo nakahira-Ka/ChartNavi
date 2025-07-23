@@ -1,63 +1,3 @@
-// function updateCharts() {
-//   const s1 = stock1.value;
-//   const s2 = stock2.value;
-
-//   // 両方とも未選択
-//   if (!s1 && !s2) {
-//     charts.innerHTML = "<p>少なくとも1つの銘柄を選んでください。</p>";
-//     return;
-//   }
-
-//   if (s1 && s2 && s1 === s2) {
-//     charts.innerHTML = "<p>同じ銘柄が選択されています。異なる銘柄を選んでください。</p>";
-//     return;
-//   }
-
-//   // 選択された銘柄だけを表示
-//   charts.innerHTML = "";
-//   [s1, s2].forEach(symbol => {
-//     if (symbol) {
-//       const iframe = document.createElement("iframe");
-//       iframe.src = `https://s.tradingview.com/widgetembed/?symbol=${symbol}&interval=D&hidesidetoolbar=1&symboledit=1&saveimage=1&toolbarbg=f1f3f6&studies=[]&theme=light&style=1&timezone=Asia%2FTokyo&withdateranges=1&hideideas=1&enabled_features=[]&disabled_features=[]&locale=ja`;
-//       iframe.allowFullscreen = true;
-//       charts.appendChild(iframe);
-//     }
-//   });
-// }
-
-
-// stock1.addEventListener("change", updateCharts);
-// stock2.addEventListener("change", updateCharts);
-
-
-// async function fetchNASDAQSymbols() {
-//   const res = await fetch("https://scanner.tradingview.com/america/scan", {
-//     method: "POST",
-//     headers: { "Content-Type": "application/json" },
-//     body: JSON.stringify({ filter: [{ "left": "exchange", "operation": "equal", "right": "NASDAQ" }], symbols: { query: {}, tickers: [] }, columns: ["logoid", "name", "close"] })
-//   });
-//   const js = await res.json();
-//   return js.data.map(d => d.s); // e.g. "NASDAQ:AAPL"
-// }
-
-// async function populate() {
-//   const syms = await fetchNASDAQSymbols();
-//   syms.forEach(sym => {
-//     const sel = document.getElementById("stock1");
-//     const opt = document.createElement("option");
-//     opt.value = sym;
-//     opt.text = sym.split(":")[1];
-//     sel.appendChild(opt);
-//     // 同様に stock2 にも追加
-//   });
-// }
-
-// populate();
-
-
-
-
-
 // 企業&為替
 (function() {
   const container = document.querySelector('#ticker-tape .tradingview-widget-container');
@@ -118,7 +58,7 @@ const stock2 = document.getElementById("stock2");
 const charts = document.getElementById("charts");
 
 async function fetchNASDAQSymbols() {
-  const res = await fetch("/proxy/tradingview/scan", { // プロキシエンドポイント
+  const res = await fetch("/proxy/tradingview/scan", { 
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -130,7 +70,7 @@ async function fetchNASDAQSymbols() {
     })
   });
   const js = await res.json();
-  return js.data.map(d => d.s); // "NASDAQ:AAPL" 等
+  return js.data.map(d => d.s); 
 }
 
 async function populateSelects() {
@@ -188,3 +128,66 @@ stock2.addEventListener("change", updateCharts);
 
 // 初期処理
 populateSelects().then(updateCharts);
+
+window.addEventListener('load', adjustNewsHeight);
+window.addEventListener('resize', adjustNewsHeight);
+
+function adjustNewsHeight() {
+  const kk = document.querySelector('.KK');
+  const news = document.querySelector('.news');
+  news.style.height = kk.offsetHeight + 'px';
+}
+
+
+
+
+
+
+
+
+  // document.querySelectorAll('.load-link').forEach(link => {
+  //   link.addEventListener('click', function(e) {
+  //     e.preventDefault(); // 通常のリンク遷移を止める
+
+  //     const url = this.getAttribute('href');
+  //     fetch(url)
+  //       .then(response => {
+  //         if (!response.ok) throw new Error("読み込み失敗");
+  //         return response.text();
+  //       })
+  //       .then(html => {
+  //         document.getElementById('content-area').innerHTML = html;
+  //       })
+  //       .catch(err => {
+  //         console.error(err);
+  //         document.getElementById('content-area').innerHTML = "<p>読み込みに失敗しました。</p>";
+  //       });
+  //   });
+  // });
+
+
+  document.querySelectorAll('.load-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const url = this.getAttribute('href');
+
+      fetch(url)
+        .then(response => response.text())
+        .then(html => {
+          document.querySelectorAll('.article').forEach(el => el.style.display = 'none');
+          document.getElementById('content-area').innerHTML = html;
+          
+          const backBtn = document.querySelector('#content-area .back-btn a');
+          if (backBtn) {
+            backBtn.addEventListener('click', function(e) {
+              e.preventDefault();
+
+              document.querySelectorAll('.article').forEach(el => el.style.display = '');
+
+              document.getElementById('content-area').innerHTML = '';
+            });
+          }
+        });
+    });
+  });
+
