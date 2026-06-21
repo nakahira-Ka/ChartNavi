@@ -1,4 +1,4 @@
-// 企業&為替
+  // 企業&為替
 (function() {
   const container = document.querySelector('#ticker-tape .tradingview-widget-container');
   if (!container) return;
@@ -52,7 +52,7 @@
 
   container.appendChild(script);
 })();
-
+// 選び表示する
 const stock1 = document.getElementById("stock1");
 const stock2 = document.getElementById("stock2");
 const charts = document.getElementById("charts");
@@ -138,34 +138,7 @@ function adjustNewsHeight() {
   news.style.height = kk.offsetHeight + 'px';
 }
 
-
-
-
-
-
-
-
-  // document.querySelectorAll('.load-link').forEach(link => {
-  //   link.addEventListener('click', function(e) {
-  //     e.preventDefault(); // 通常のリンク遷移を止める
-
-  //     const url = this.getAttribute('href');
-  //     fetch(url)
-  //       .then(response => {
-  //         if (!response.ok) throw new Error("読み込み失敗");
-  //         return response.text();
-  //       })
-  //       .then(html => {
-  //         document.getElementById('content-area').innerHTML = html;
-  //       })
-  //       .catch(err => {
-  //         console.error(err);
-  //         document.getElementById('content-area').innerHTML = "<p>読み込みに失敗しました。</p>";
-  //       });
-  //   });
-  // });
-
-
+//非同期
   document.querySelectorAll('.load-link').forEach(link => {
     link.addEventListener('click', function(e) {
       e.preventDefault();
@@ -191,3 +164,72 @@ function adjustNewsHeight() {
     });
   });
 
+
+  async function loadNews() {
+    const res = await fetch("news.php");
+    const json = await res.json();
+    const newsList = document.getElementById("news-list");
+    newsList.innerHTML = "";
+    json.data.forEach(article => {
+      const div = document.createElement("div");
+      div.className = "article";
+      div.innerHTML = `
+        <h2>${article.title}</h2>
+        <p>${article.source}</p>
+      `;
+      div.addEventListener("click", () => {
+        showArticle(article);
+      });
+      newsList.appendChild(div);
+    });
+  }
+
+  function showArticle(article) {
+    const newsList = document.getElementById("news-list");
+    const contentArea = document.getElementById("content-area");
+    newsList.style.display = "none";
+    let symbolsHtml = "";
+    if(article.entities){
+      article.entities.forEach(entity => {
+        symbolsHtml += `
+          <button
+            onclick="showStock('${entity.symbol}')">
+            ${entity.symbol}
+          </button>
+        `;
+      });
+    }
+    contentArea.innerHTML = `
+      <h2>${article.title}</h2>
+      <p>
+        ${article.description || article.snippet}
+      </p>
+      <h3>関連銘柄</h3>
+      ${symbolsHtml}
+      <div id="article-chart"></div>
+      <p class="back-btn">
+        <a href="#" id="backBtn">
+          戻る
+        </a>
+      </p>
+    `;
+    document.getElementById("backBtn")
+      .addEventListener("click", function(e){
+        e.preventDefault();
+        contentArea.innerHTML = "";
+        newsList.style.display = "block";
+      });
+  }
+
+  function showStock(symbol){
+    const chart = document.getElementById("article-chart");
+    chart.innerHTML = `
+      <iframe
+        src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ:${symbol}&interval=D&locale=ja"
+        style="width:100%;height:500px;border:0;"
+        allowfullscreen>
+      </iframe>
+    `;
+  }
+
+  loadNews();

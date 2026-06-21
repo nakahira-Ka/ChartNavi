@@ -1,0 +1,169 @@
+*{
+  margin: 0;
+  padding: 0;
+}
+html{
+  font-size: 62.5%;
+}
+html, body {
+  height: 100%;
+}
+a{
+  text-decoration: none;
+  color: #000;
+}
+body{
+  /* border: 1px solid aqua; */
+  margin: 0 4rem ;
+}
+
+
+/* header ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ */
+header{
+  /* border: 1px solid rgb(221, 0, 255); */
+  display: block;
+  display: flex;
+  justify-content: space-between;
+  margin: 1.5rem 5rem;
+}
+header h1{
+  /* border: 1px solid black; */
+  color: #000;
+  font-family: Inter;
+  font-size: 4rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.g-navi {
+  margin: 0 5rem; 
+}
+.g-navi ul {
+  display: flex;  
+  gap: 5rem;      
+  padding: 0;     
+  margin: 0;      
+}
+.g-navi li {
+  /* border: 1px solid green; */
+  width: 15rem;
+  height: 6rem;
+  list-style: none;
+}
+
+.g-navi a {
+  border: 1px solid black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.8rem;
+  color: #000000;
+  text-decoration: none;
+  font-family: Inter;
+}
+/* header↑↑↑↑↑↑↑↑↑↑↑↑↑↑ */
+
+
+/* main↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ */
+main{
+  height: 742px;
+}
+.mainwrap{
+  /* border: 1px solid black; */
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+.news {
+  border: 1px solid black;
+  display: flex;
+  flex-direction: column;
+  width: 25%;
+  height: 100%;
+}
+.weekly-news{
+  border: 1px solid black;
+  display: block;
+  height: 24%;
+  font-size: 2rem;
+}
+.weekly-news>h2{
+  text-align: center;
+}
+.weekly-list{
+  /* border: 1px solid aqua; */
+  display: flex;
+  justify-content: space-between;
+  margin: 0 6.5rem;
+  font-size: 1.4rem;
+}
+.weekly-list h3{
+  margin: 1rem 0;
+}
+.weekly-list li{
+  margin: 0 -1rem 1rem;
+  font-size: 1.3rem;
+}
+
+
+
+
+
+.daily-news {
+  /* border: 1px solid green; */
+  /* width: 100%; */
+  height: 76%;
+  display: flex;     
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 0.3rem; 
+}
+
+.article{
+  border: 1px solid black;
+  width: 90%;
+  height: 7rem;
+  margin: 1.5rem auto 0;
+}
+.daily-btn{
+  border: 1px solid black;
+  width: 10rem;
+  height: 10rem;
+  margin: 1rem 1rem 1.5rem auto;
+}
+.daily-btn a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%; 
+  color: #000;
+  font-family: Inter;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+
+.back-btn{
+  border: 1px solid black;
+  width: 10rem;
+  height: 3rem;
+  margin: 1rem 1rem 1.5rem auto;
+}
+.back-btn a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%; 
+  color: #000;
+  font-family: Inter;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}

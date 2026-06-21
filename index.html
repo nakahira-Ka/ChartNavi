@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ChartNavi</title>
-  <link rel="stylesheet" href="ress.css">
-  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="css/ress.css">
+  <link rel="stylesheet" href="css/index.css">
   
 </head>
 <body>
@@ -14,8 +14,8 @@
 
   <nav class="g-navi">
     <ul>
-      <li><a href="">投資について</a></li>
-      <li><a href="">証券会社の紹介</a></li>
+      <li><a href="explanation.html">投資について</a></li>
+      <li><a href="introduction.html">証券会社の紹介</a></li>
     </ul>
   </nav>
 </header>
@@ -50,38 +50,12 @@
       </div>
       <div class="daily-news">
         <div id="content-area"></div>
-        <div class="article">
-          
-          <a href="article.html" class="load-link">
-            <h2>タイトル</h2>
-            <p>aaaaaaaaaaaaaaaaa</p>
-          </a>
+        <div class="daily-news">
+          <div id="content-area"></div>
+        
+          <!-- APIで生成 -->
+          <div id="news-list"></div>
         </div>
-        <div class="article">
-          <h2>タイトル</h2>
-          <p>aaaaaaaaaaaaaaaaa</p>
-        </div>
-        <div class="article">
-          <h2>タイトル</h2>
-          <p>aaaaaaaaaaaaaaaaa</p>
-        </div>
-        <div class="article">
-          <h2>タイトル</h2>
-          <p>aaaaaaaaaaaaaaaaa</p>
-        </div>
-        <div class="article">
-          <h2>タイトル</h2>
-          <p>aaaaaaaaaaaaaaaaa</p>
-        </div>
-        <div class="article">
-          <h2>タイトル</h2>
-          <p>aaaaaaaaaaaaaaaaa</p>
-        </div>
-        <div class="article">
-          <h2>タイトル</h2>
-          <p>aaaaaaaaaaaaaaaaa</p>
-        </div>
-        <p class="daily-btn article"><a href="">もっと見る</a></p>
       </div>
     </section>
     <section class="KK">
@@ -103,13 +77,15 @@
       </sectiom>
       <section>
         <div class="stock-wrap">
-          <h2>株を選んでください</h2>
+          <h2>企業を選んでください</h2>
       
           <select id="stock1">
             <option value="">-- 1つ目を選択 --</option></select>
           
           <select id="stock2"></select>
-          
+      
+          <button class="compare-btn" id="compare-btn">重ねて表示</button>
+
           <div class="chart-container" id="charts"></div>
         </div>
       </section>
@@ -121,6 +97,6 @@
 <footer>
 
 </footer>
-<script src="index.js"></script>
+<script src="js/index.js"></script>
 </body>
 </html>
